@@ -1,0 +1,14 @@
+{
+  "name": "librarylite",
+  "version": "0.1.0",
+  "description": "A small book-lending app for a community library.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite --no-warnings src/server.js",
+    "db:reset": "node --experimental-sqlite --no-warnings src/reset-db.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
