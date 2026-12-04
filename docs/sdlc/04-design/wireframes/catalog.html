@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LibraryLite v2 — Catalog</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 1100px; }
+    header { display:flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .muted { color:#555; font-size: 13px; }
+    .row { display:flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 14px 0; }
+    label { display:block; font-size: 12px; color:#333; margin-bottom: 4px; }
+    input, select { padding: 6px 8px; }
+    button { padding: 7px 10px; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; }
+    .actions button { margin-right: 6px; }
+    .pill { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid #bbb; }
+    .pill.available { background:#f5fff5; }
+    .pill.borrowed { background:#fff5f5; }
+    .footer { display:flex; justify-content: space-between; align-items:center; margin-top: 12px; }
+    .error { border: 1px solid #b00020; background: #ffeef0; padding: 10px; margin: 10px 0; }
+    code { background: #f7f7f7; padding: 1px 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0">Catalog</h1>
+      <div class="muted">Serves: KAN-35 (search/filter/sort/paging), KAN-36 (edit/delete), KAN-31 (borrow/return), KAN-33 (XSS-safe UI), KAN-34 (staff auth UX)</div>
+    </div>
+    <div class="muted">
+      Staff mode via Basic auth header (browser prompt).<br/>
+      Public users can browse only.
+    </div>
+  </header>
+
+  <div class="error" role="alert" aria-live="polite">
+    <strong>Error area</strong> (example): <code>INVALID_STATE</code> — Book is already borrowed.
+  </div>
+
+  <section aria-label="Search and filters">
+    <div class="row">
+      <div>
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Title, author, ISBN" size="30" />
+      </div>
+      <div>
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="">All</option>
+          <option value="available">Available</option>
+          <option value="borrowed">Borrowed</option>
+        </select>
+      </div>
+      <div>
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="id">ID</option>
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+          <option value="year">Year</option>
+          <option value="created_at">Created</option>
+        </select>
+      </div>
+      <div>
+        <label for="order">Order</label>
+        <select id="order">
+          <option value="asc">ASC</option>
+          <option value="desc">DESC</option>
+        </select>
+      </div>
+      <div>
+        <label for="pageSize">Page size</label>
+        <select id="pageSize">
+          <option>10</option>
+          <option selected>25</option>
+          <option>50</option>
+          <option>100</option>
+        </select>
+      </div>
+      <div>
+        <button type="button">Apply</button>
+        <button type="button">Clear</button>
+      </div>
+      <div style="margin-left:auto">
+        <a href="book-form.html">+ Add book</a>
+        <div class="muted">(staff-only action)</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Catalog results">
+    <div class="muted">Showing 1–25 of 132</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px">#</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th style="width:140px">ISBN</th>
+          <th style="width:80px">Year</th>
+          <th style="width:160px">Status</th>
+          <th style="width:320px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>12</td>
+          <td>Clean Code</td>
+          <td>Robert C. Martin</td>
+          <td>9780132350884</td>
+          <td>2008</td>
+          <td><span class="pill available">available</span></td>
+          <td class="actions">
+            <button type="button">Borrow…</button>
+            <button type="button" disabled>Return</button>
+            <a href="book-form.html?id=12">Edit</a>
+            <button type="button">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>Head First Design Patterns</td>
+          <td>Eric Freeman</td>
+          <td>9780596007126</td>
+          <td>2004</td>
+          <td>
+            <span class="pill borrowed">borrowed</span><br/>
+            <span class="muted">Borrower: Priya</span>
+          </td>
+          <td class="actions">
+            <button type="button" disabled>Borrow…</button>
+            <button type="button">Return</button>
+            <a href="book-form.html?id=15">Edit</a>
+            <button type="button" disabled title="Cannot delete borrowed books">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <div>
+        <button type="button" disabled>Prev</button>
+        <button type="button">Next</button>
+        <span class="muted">Page 1 of 6</span>
+      </div>
+      <div class="muted">Tip: Borrow/Return/Edit/Delete require staff auth (KAN-34).</div>
+    </div>
+  </section>
+
+  <section aria-label="Borrow dialog mock" style="margin-top:18px">
+    <h2 style="margin-bottom:6px">Borrow dialog (mock)</h2>
+    <div class="muted">Serves: KAN-31, KAN-30</div>
+    <div style="border:1px solid #ccc; padding:12px; max-width:520px;">
+      <div style="margin-bottom:10px"><strong>Borrow “Clean Code”</strong></div>
+      <label for="borrower">Borrower name</label>
+      <input id="borrower" type="text" placeholder="e.g., Priya" style="width:100%" />
+      <div class="muted" style="margin-top:6px">Validation: required, 1–100 chars</div>
+      <div style="margin-top:10px">
+        <button type="button">Confirm Borrow</button>
+        <button type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
