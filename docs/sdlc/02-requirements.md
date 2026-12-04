@@ -11,18 +11,20 @@ epic: KAN-2
 
 | Story ID | Title | ENH | Points | Priority | Jira |
 |---|---|---|---:|---|---|
-| STORY-01 | As a librarian, I want server-side validation and consistent API errors so that invalid requests don’t corrupt the catalog and clients get clear feedback | ENH-01 | 5 | High | TDB |
-| STORY-02 | As a librarian, I want borrowing/returning to enforce valid state transitions so that lending status stays accurate and borrowers aren’t overwritten | ENH-02 | 3 | High | TDB |
-| STORY-03 | As a system administrator, I want static file serving to be path-safe so that files outside the public directory cannot be accessed | ENH-03 | 2 | High | TDB |
-| STORY-04 | As a library user, I want the UI to render book data safely so that malicious book or borrower text cannot run scripts in my browser | ENH-04 | 3 | High | TDB |
-| STORY-05 | As a librarian, I want staff authentication for write actions so that only authorized staff can add, edit, delete, borrow, or return books | ENH-05 | 8 | High | TDB |
-| STORY-06 | As a librarian, I want to search, filter, sort, and paginate the catalog so that I can quickly find items as the library grows | ENH-06 | 5 | Medium | TDB |
-| STORY-07 | As a librarian, I want to edit and delete books so that I can correct mistakes and remove duplicates from the catalog | ENH-07 | 5 | Medium | TDB |
-| STORY-08 | As a developer, I want automated tests for key catalog and lending behaviors so that regressions are caught early and changes can be delivered safely | ENH-08 | 5 | Medium | TDB |
+| STORY-01 | As a librarian, I want server-side validation and consistent API errors so that invalid requests don’t corrupt the catalog and clients get clear feedback | ENH-01 | 5 | High | KAN-30 |
+| STORY-02 | As a librarian, I want borrowing/returning to enforce valid state transitions so that lending status stays accurate and borrowers aren’t overwritten | ENH-02 | 3 | High | KAN-31 |
+| STORY-03 | As a system administrator, I want static file serving to be path-safe so that files outside the public directory cannot be accessed | ENH-03 | 2 | High | KAN-32 |
+| STORY-04 | As a library user, I want the UI to render book data safely so that malicious book or borrower text cannot run scripts in my browser | ENH-04 | 3 | High | KAN-33 |
+| STORY-05 | As a librarian, I want staff authentication for write actions so that only authorized staff can add, edit, delete, borrow, or return books | ENH-05 | 8 | High | KAN-34 |
+| STORY-06 | As a librarian, I want to search, filter, sort, and paginate the catalog so that I can quickly find items as the library grows | ENH-06 | 5 | Medium | KAN-35 |
+| STORY-07 | As a librarian, I want to edit and delete books so that I can correct mistakes and remove duplicates from the catalog | ENH-07 | 5 | Medium | KAN-36 |
+| STORY-08 | As a developer, I want automated tests for key catalog and lending behaviors so that regressions are caught early and changes can be delivered safely | ENH-08 | 5 | Medium | KAN-37 |
 
 ## Stories
 
 ### STORY-01 — As a librarian, I want server-side validation and consistent API errors so that invalid requests don’t corrupt the catalog and clients get clear feedback
+
+**Jira:** KAN-30
 
 **Traces to:** ENH-01; closes GAP-01, GAP-02, GAP-03, GAP-09
 
@@ -71,6 +73,8 @@ Scenario: Malformed JSON returns 400 (negative case)
 
 ### STORY-02 — As a librarian, I want borrowing/returning to enforce valid state transitions so that lending status stays accurate and borrowers aren’t overwritten
 
+**Jira:** KAN-31
+
 **Traces to:** ENH-02; closes GAP-02, GAP-03
 
 **Priority:** High  
@@ -115,6 +119,8 @@ Scenario: Returning an available book is rejected (negative case)
 
 ### STORY-03 — As a system administrator, I want static file serving to be path-safe so that files outside the public directory cannot be accessed
 
+**Jira:** KAN-32
+
 **Traces to:** ENH-03; closes GAP-12
 
 **Priority:** High  
@@ -149,6 +155,8 @@ Scenario: Requests resolve only within the public directory
 
 ### STORY-04 — As a library user, I want the UI to render book data safely so that malicious book or borrower text cannot run scripts in my browser
 
+**Jira:** KAN-33
+
 **Traces to:** ENH-04; closes GAP-07
 
 **Priority:** High  
@@ -182,6 +190,8 @@ Scenario: Existing borrow/return buttons still work after rendering change
 ---
 
 ### STORY-05 — As a librarian, I want staff authentication for write actions so that only authorized staff can add, edit, delete, borrow, or return books
+
+**Jira:** KAN-34
 
 **Traces to:** ENH-05; closes GAP-06
 
@@ -225,6 +235,8 @@ Scenario: Invalid credentials are rejected (negative case)
 
 ### STORY-06 — As a librarian, I want to search, filter, sort, and paginate the catalog so that I can quickly find items as the library grows
 
+**Jira:** KAN-35
+
 **Traces to:** ENH-06; closes GAP-05
 
 **Priority:** Medium  
@@ -264,6 +276,8 @@ Scenario: Invalid query parameters are rejected (negative case)
 
 ### STORY-07 — As a librarian, I want to edit and delete books so that I can correct mistakes and remove duplicates from the catalog
 
+**Jira:** KAN-36
+
 **Traces to:** ENH-07; closes GAP-04
 
 **Priority:** Medium  
@@ -302,6 +316,8 @@ Scenario: Deleting a borrowed book is rejected (negative case)
 ---
 
 ### STORY-08 — As a developer, I want automated tests for key catalog and lending behaviors so that regressions are caught early and changes can be delivered safely
+
+**Jira:** KAN-37
 
 **Traces to:** ENH-08; closes GAP-10
 
