@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LibraryLite v2 — Book form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 800px; }
+    .muted { color:#555; font-size: 13px; }
+    .card { border: 1px solid #ccc; padding: 16px; border-radius: 8px; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display:block; font-size: 12px; color:#333; margin-bottom: 4px; }
+    input { padding: 7px 9px; width: 100%; box-sizing: border-box; }
+    .full { grid-column: 1 / -1; }
+    .actions { margin-top: 14px; display:flex; gap: 10px; align-items:center; }
+    button { padding: 8px 12px; cursor: pointer; }
+    .error { border: 1px solid #b00020; background: #ffeef0; padding: 10px; margin: 10px 0; }
+    code { background: #f7f7f7; padding: 1px 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0">Add / Edit Book</h1>
+    <div class="muted">Serves: KAN-36 (create/update/delete), KAN-30 (validation), KAN-33 (XSS-safe UI), KAN-34 (staff auth)</div>
+    <div style="margin-top:8px"><a href="catalog.html">← Back to catalog</a></div>
+  </header>
+
+  <div class="error" role="alert" aria-live="polite">
+    <strong>Error area</strong> (example): <code>INVALID_INPUT</code> — Title is required.
+  </div>
+
+  <section class="card" aria-label="Book form">
+    <div class="muted" style="margin-bottom:10px">
+      Staff-only. Browser may prompt for Basic auth.
+    </div>
+
+    <form>
+      <div class="grid">
+        <div class="full">
+          <label for="title">Title *</label>
+          <input id="title" name="title" type="text" placeholder="e.g., Clean Code" required />
+          <div class="muted">1–200 chars</div>
+        </div>
+
+        <div>
+          <label for="author">Author</label>
+          <input id="author" name="author" type="text" placeholder="e.g., Robert C. Martin" />
+          <div class="muted">0–200 chars</div>
+        </div>
+
+        <div>
+          <label for="year">Year</label>
+          <input id="year" name="year" type="number" placeholder="e.g., 2008" />
+          <div class="muted">1450..(currentYear+1)</div>
+        </div>
+
+        <div class="full">
+          <label for="isbn">ISBN</label>
+          <input id="isbn" name="isbn" type="text" placeholder="e.g., 9780132350884" />
+          <div class="muted">10–17 chars (digits and hyphens)</div>
+        </div>
+
+        <div class="full muted">
+          Status and borrower are managed via Borrow/Return actions (KAN-31).
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Save</button>
+        <button type="button">Cancel</button>
+        <span class="muted">Editing existing books uses <code>PUT /api/books/:id</code>.</span>
+      </div>
+
+      <hr style="margin:18px 0" />
+
+      <div>
+        <button type="button" style="background:#fff; border:1px solid #b00020; color:#b00020">
+          Delete book
+        </button>
+        <div class="muted" style="margin-top:6px">
+          Delete is disabled if the book is currently borrowed (KAN-36 + KAN-31).
+        </div>
+      </div>
+    </form>
+  </section>
+</body>
+</html>
