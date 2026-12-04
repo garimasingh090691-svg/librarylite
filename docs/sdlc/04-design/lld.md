@@ -4,8 +4,10 @@ inputs:
   - docs/sdlc/02-requirements.md
   - docs/sdlc/03-implementation-plan.md
 epic: KAN-2
-confluence: (to be added after publishing)
+confluence: https://epam-team-osamc77r.atlassian.net/wiki/spaces/Codemie/pages/1114113/LibraryLite+v2+LLD+SDLC-04
 ---
+
+Confluence: https://epam-team-osamc77r.atlassian.net/wiki/spaces/Codemie/pages/1114113/LibraryLite+v2+LLD+SDLC-04
 
 # LibraryLite v2 — Low-level design (LLD)
 
