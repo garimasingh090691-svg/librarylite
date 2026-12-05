@@ -37,3 +37,13 @@ This PR is SDLC-07 testing artifacts. It is **not** a `feature/*` story PR, so r
 
 ## Notes
 - Several scenarios in `docs/sdlc/07-testing/features/*.feature` refer to behaviors that are not yet implemented on `main` (e.g., validation/error shapes). That’s fine if explicitly marked as out-of-scope, but the test plan should be consistent and traceability should indicate “not implemented yet / deferred”.
+
+## Re-review (2026-12-05)
+
+Reviewed PR #8 at head sha `a0f565651f241cad6a7abbc03dcb4b6a7a38d14c`.
+
+- Missing required dev-notes file: Still missing. Evidence: no `docs/sdlc/05-dev-notes/` directory/file present in the tree (inputs still reference `docs/sdlc/05-dev-notes/<missing>`; no `docs/sdlc/05-dev-notes/<story-key>.md` added).
+- Playwright install docs in runbook: Still missing. Evidence: `docs/sdlc/07-testing/test-plan.md` still does not mention `npx playwright install` / `npx playwright install --with-deps`.
+- Trace config vs retries: Still missing. Evidence: `playwright.config.js` still has `trace: 'on-first-retry'` with `retries: 0`.
+- Managed webServer/DB reset to reduce flakiness: Still missing. Evidence: no Playwright `webServer` configuration present in `playwright.config.js`, and no `globalSetup` (or equivalent) added to reset/seed DB (e.g., via `npm run db:reset`); tests continue to rely on `http://localhost:3000` being pre-started and a clean DB.
+- Redundant npm script: Still missing. Evidence: `package.json` scripts still include both `test` and `test:e2e` with identical commands.
