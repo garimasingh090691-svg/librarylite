@@ -1,21 +1,33 @@
+function cell(value) {
+  const td = document.createElement('td');
+  td.textContent = value == null ? '' : String(value);
+  return td;
+}
+
+function actionButton(label, handler) {
+  const btn = document.createElement('button');
+  btn.textContent = label;
+  btn.addEventListener('click', handler);
+  return btn;
+}
+
 async function loadBooks() {
   const res = await fetch('/api/books');
   const books = await res.json();
-  const rows = books.map((b) => `
-    <tr>
-      <td>${b.id}</td>
-      <td>${b.title}</td>
-      <td>${b.author}</td>
-      <td>${b.isbn}</td>
-      <td>${b.year}</td>
-      <td>${b.status === 'borrowed' ? 'Borrowed by ' + b.borrower : 'Available'}</td>
-      <td>
-        ${b.status === 'borrowed'
-          ? `<button onclick="returnBook(${b.id})">Return</button>`
-          : `<button onclick="borrowBook(${b.id})">Borrow</button>`}
-      </td>
-    </tr>`);
-  document.getElementById('books').innerHTML = rows.join('');
+  const rows = books.map((b) => {
+    const tr = document.createElement('tr');
+    tr.append(cell(b.id), cell(b.title), cell(b.author), cell(b.isbn), cell(b.year));
+    tr.append(cell(b.status === 'borrowed' ? 'Borrowed by ' + (b.borrower == null ? '' : b.borrower) : 'Available'));
+    const actions = document.createElement('td');
+    actions.append(
+      b.status === 'borrowed'
+        ? actionButton('Return', () => returnBook(b.id))
+        : actionButton('Borrow', () => borrowBook(b.id))
+    );
+    tr.append(actions);
+    return tr;
+  });
+  document.getElementById('books').replaceChildren(...rows);
 }
 
 async function borrowBook(id) {
