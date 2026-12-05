@@ -14,7 +14,7 @@ function actionButton(label, handler) {
 
 function showLoadError(message) {
   const td = document.createElement('td');
-  td.colSpan = 7;
+  td.colSpan = document.querySelectorAll('thead th').length || 1;
   td.textContent = message;
   const tr = document.createElement('tr');
   tr.append(td);
@@ -24,10 +24,13 @@ function showLoadError(message) {
 async function errorMessage(res) {
   try {
     const body = await res.json();
-    const msg = body && (body.error || body.message);
-    if (typeof msg === 'string' && msg) return msg;
+    if (body) {
+      for (const key of ['error', 'message', 'code']) {
+        if (typeof body[key] === 'string' && body[key]) return body[key];
+      }
+    }
   } catch (_) {}
-  return `Request failed (${res.status})`;
+  return res.statusText ? `${res.statusText} (${res.status})` : `Request failed (${res.status})`;
 }
 
 async function loadBooks() {
@@ -89,7 +92,16 @@ async function borrowBook(id) {
 }
 
 async function returnBook(id) {
-  await fetch(`/api/books/${id}/return`, { method: 'POST' });
+  try {
+    const res = await fetch(`/api/books/${id}/return`, { method: 'POST' });
+    if (!res.ok) {
+      alert('Could not return book: ' + (await errorMessage(res)));
+      return;
+    }
+  } catch (_) {
+    alert('Could not return book. Please try again.');
+    return;
+  }
   loadBooks();
 }
 

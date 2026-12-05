@@ -23,6 +23,8 @@ No backend, DB or `public/index.html` changes.
 
 Review follow-ups (PR #6): `loadBooks()` now checks `res.ok`, catches fetch/JSON failures and verifies the body is an array, showing a message row in the table instead of failing silently. `borrowBook()` returns on Cancel, trims the name, rejects an empty name with an alert, sends the trimmed value, and alerts on a non-2xx response before reloading. Action buttons use `type="button"`. Error text is rendered with `textContent`/`alert`, never as HTML.
 
+Second review round: `returnBook()` now mirrors `borrowBook()` (try/catch, `res.ok` check, alert on failure, no reload on error). `errorMessage()` reads `error`, then `message`, then `code` from the JSON body (LLD error codes), and falls back to `statusText` plus status. The error row's `colSpan` is taken from the header cell count instead of a hard-coded 7.
+
 ## Design deviations
 
 None.
