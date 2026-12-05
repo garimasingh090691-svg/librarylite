@@ -1,5 +1,4 @@
----
-phase: 06-code-review
+VERDICT: APPROVED
 inputs:
   - pr: 6
   - docs/sdlc/02-requirements.md
@@ -35,3 +34,13 @@ epic: KAN-2
 | Borrower display is safe for malicious strings | Yes | Borrower string is incorporated into a `textContent` cell; no HTML parsing. |
 | Existing borrow/return buttons still work after rendering change | Yes (manual) | Buttons use `addEventListener` calling existing `borrowBook`/`returnBook` functions; dev notes include manual verification steps. |
 | Tests added for safe rendering (or equivalent) | No | No automated tests added in this PR. |
+
+## Re-review (2026-12-05)
+
+Reviewed PR #6 at head commit `00fdb2ea0400310ff07397d2dfcc854d1fa257c3`.
+
+- Prior finding: `loadBooks()` error handling — Fixed. `loadBooks()` now guards on `res.ok`, wraps fetch/parse/render in `try/catch`, and renders a visible error state instead of failing on non-JSON/4xx/5xx responses; it also validates the expected list shape before iterating.
+- Prior finding: `borrowBook()` prompt/whitespace validation — Fixed. `borrowBook()` now returns early on cancel (`null`), trims input, enforces non-empty borrower, and sends the trimmed value; it also checks response status and surfaces failures.
+- Prior finding: `returnBook()` error handling — Fixed. `returnBook()` now checks response status (`res.ok`) and handles/alerts on errors rather than assuming success.
+- Prior finding: errorMessage shape handling — Fixed. API error parsing now tolerates non-JSON or unexpected JSON shapes (e.g., missing `errorMessage`) and falls back to safe generic messaging instead of throwing.
+- Prior finding: `colSpan` hardcode — Fixed. Empty/error table row rendering now derives `colSpan` from the current table header/column count rather than using a hardcoded number.
