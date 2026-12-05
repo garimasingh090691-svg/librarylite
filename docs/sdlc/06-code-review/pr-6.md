@@ -16,6 +16,8 @@ epic: KAN-2
 
 **Request changes**
 
+> Note: A new dedicated review branch `sdlc/06-review-pr-6` exists, but this umbrella PR includes the report for tracking.
+
 ## Findings
 
 | # | Severity | File:line | Finding | Suggested fix |
