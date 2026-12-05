@@ -5,7 +5,12 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node --experimental-sqlite --no-warnings src/server.js",
-    "db:reset": "node --experimental-sqlite --no-warnings src/reset-db.js"
+    "db:reset": "node --experimental-sqlite --no-warnings src/reset-db.js",
+    "test": "playwright test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
   },
   "engines": {
     "node": ">=22.5.0"
