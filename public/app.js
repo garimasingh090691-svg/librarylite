@@ -6,14 +6,47 @@ function cell(value) {
 
 function actionButton(label, handler) {
   const btn = document.createElement('button');
+  btn.type = 'button';
   btn.textContent = label;
   btn.addEventListener('click', handler);
   return btn;
 }
 
+function showLoadError(message) {
+  const td = document.createElement('td');
+  td.colSpan = 7;
+  td.textContent = message;
+  const tr = document.createElement('tr');
+  tr.append(td);
+  document.getElementById('books').replaceChildren(tr);
+}
+
+async function errorMessage(res) {
+  try {
+    const body = await res.json();
+    const msg = body && (body.error || body.message);
+    if (typeof msg === 'string' && msg) return msg;
+  } catch (_) {}
+  return `Request failed (${res.status})`;
+}
+
 async function loadBooks() {
-  const res = await fetch('/api/books');
-  const books = await res.json();
+  let books;
+  try {
+    const res = await fetch('/api/books');
+    if (!res.ok) {
+      showLoadError('Could not load books: ' + (await errorMessage(res)));
+      return;
+    }
+    books = await res.json();
+  } catch (_) {
+    showLoadError('Could not load books. Please try again.');
+    return;
+  }
+  if (!Array.isArray(books)) {
+    showLoadError('Could not load books: unexpected response from server.');
+    return;
+  }
   const rows = books.map((b) => {
     const tr = document.createElement('tr');
     tr.append(cell(b.id), cell(b.title), cell(b.author), cell(b.isbn), cell(b.year));
@@ -32,11 +65,26 @@ async function loadBooks() {
 
 async function borrowBook(id) {
   const borrower = prompt('Borrower name?');
-  await fetch(`/api/books/${id}/borrow`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ borrower }),
-  });
+  if (borrower == null) return;
+  const trimmed = borrower.trim();
+  if (!trimmed) {
+    alert('Borrower name is required.');
+    return;
+  }
+  try {
+    const res = await fetch(`/api/books/${id}/borrow`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ borrower: trimmed }),
+    });
+    if (!res.ok) {
+      alert('Could not borrow book: ' + (await errorMessage(res)));
+      return;
+    }
+  } catch (_) {
+    alert('Could not borrow book. Please try again.');
+    return;
+  }
   loadBooks();
 }
 
